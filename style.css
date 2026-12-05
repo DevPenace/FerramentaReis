@@ -1,0 +1,720 @@
+
+/* CONFIGURAÇÕES GERAIS */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --preto: #080808;
+    --preto-card: #141414;
+    --dourado: #c4933d;
+    --dourado-claro: #e2b45c;
+    --branco: #f5f5f5;
+    --cinza: #aaa;
+}
+
+body {
+    background: var(--preto);
+    color: var(--branco);
+    font-family: 'Montserrat', sans-serif;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+
+/* CABEÇALHO */
+
+header {
+    height: 90px;
+    padding: 0 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #080808;
+    border-bottom: 1px solid #29231a;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo h2 {
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: var(--dourado);
+}
+
+.logo small {
+    display: block;
+    font-size: 8px;
+    letter-spacing: 2px;
+    color: #aaa;
+}
+
+nav {
+    display: flex;
+    gap: 50px;
+}
+
+nav a {
+    font-size: 15px;
+    color: #ddd;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: var(--dourado-claro);
+}
+
+.btn-header {
+    background: var(--dourado);
+    color: #080808;
+    padding: 15px 25px;
+    margin-left: 350px;
+    font-size: 11px;
+    font-weight: 700;
+    transition: .3s;
+}
+
+.btn-header:hover {
+    background: var(--dourado-claro);
+    transform: translateY(-2px);
+}
+
+.menu-mobile {
+    display: none;
+    background: none;
+    color: var(--dourado);
+    border: none;
+    font-size: 26px;
+}
+
+
+/* PÁGINA INICIAL */
+
+.hero {
+    min-height: 620px;
+    display: flex;
+    align-items: center;
+    padding: 80px 10%;
+    background:
+        linear-gradient(
+            90deg,
+            #080808 0%,
+            rgba(8,8,8,.95) 35%,
+            rgba(8,8,8,.45) 100%
+        ),
+        url("img/Ferramenta.webp");
+
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.subtitulo,
+.section-title span,
+.sobre-conteudo > span {
+    color: var(--dourado-claro);
+    font-size: 15px;
+    letter-spacing: 3px;
+    font-weight: 700;
+}
+
+.hero h1 {
+    font-size: clamp(37px, 5vw, 52px);
+    line-height: 1;
+    margin: 25px 0;
+    font-weight: 650;
+}
+
+.hero h1 span {
+    color: var(--dourado);
+}
+
+.hero p {
+    max-width: 550px;
+    color: #ccc;
+    font-size: 15px;
+    line-height: 2;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 35px;
+}
+
+
+/* BOTÕES */
+
+.btn-gold {
+    display: inline-block;
+    padding: 16px 22px;
+    background: linear-gradient(
+        120deg,
+        #a9782c,
+        #e2b45c
+    );
+    color: #100d08;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .5px;
+    transition: .3s;
+}
+
+.btn-gold:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px #c4933d44;
+}
+
+.btn-outline {
+    display: inline-block;
+    padding: 15px 20px;
+    border: 1px solid var(--dourado);
+    color: var(--dourado-claro);
+    font-size: 10px;
+    font-weight: 700;
+    transition: .3s;
+}
+
+.btn-outline:hover {
+    background: var(--dourado);
+    color: #080808;
+}
+
+
+/* DESTAQUE RELIGIOSO */
+
+.religious-highlight {
+    text-align: center;
+    padding: 65px 8%;
+    background: linear-gradient(120deg, #17120b, #0c0c0c, #17120b);
+    border-top: 1px solid #765522;
+    border-bottom: 1px solid #765522;
+}
+
+.highlight-symbol {
+    font-size: 32px;
+    color: var(--dourado);
+    margin-bottom: 12px;
+}
+
+.religious-highlight h2 {
+    font-size: clamp(22px, 3vw, 32px);
+    margin-bottom: 18px;
+}
+
+.religious-highlight h2 span {
+    color: var(--dourado);
+}
+
+.religious-highlight p {
+    max-width: 720px;
+    margin: auto;
+    font-size: 12px;
+    line-height: 2;
+    color: #bbb;
+}
+
+.religious-tags {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.religious-tags span {
+    border: 1px solid #89652f;
+    color: var(--dourado-claro);
+    padding: 9px 15px;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+
+/* TÍTULOS DAS SEÇÕES */
+
+.section-title {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-title h2 {
+    font-size: clamp(30px, 4vw, 45px);
+    margin: 15px 0;
+}
+
+.section-title strong {
+    color: var(--dourado);
+}
+
+.section-title p {
+    font-size: 18px;
+    color: var(--cinza);
+    line-height: 1.8;
+}
+
+
+/* CATÁLOGO */
+
+.catalogo {
+    padding: 100px 8%;
+}
+
+.filtros {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
+}
+
+.filtro {
+    padding: 11px 20px;
+    border: 1px solid #39342b;
+    background: transparent;
+    color: #bbb;
+    font-size: 10px;
+    transition: .3s;
+}
+
+.filtro:hover,
+.filtro.active {
+    background: var(--dourado);
+    color: #080808;
+    border-color: var(--dourado);
+}
+
+.produtos {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+
+.produto {
+    background: var(--preto-card);
+    border: 1px solid #29251e;
+    overflow: hidden;
+    transition: .3s;
+}
+
+.produto:hover {
+    transform: translateY(-7px);
+    border-color: var(--dourado);
+}
+
+.produto img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    display: block;
+    transition: .5s;
+}
+
+.produto:hover img {
+    transform: scale(1.05);
+}
+
+.produto-imagem {
+    overflow: hidden;
+    position: relative;
+}
+
+.produto-tag {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: #080808e8;
+    color: var(--dourado-claro);
+    border: 1px solid var(--dourado);
+    padding: 6px 10px;
+    font-size: 8px;
+}
+
+.produto-info {
+    padding: 20px;
+}
+
+.produto-info small {
+    color: var(--dourado);
+    font-size: 15px;
+}
+
+.produto-info h3 {
+    font-size: 25px;
+    margin: 9px 0;
+}
+
+.produto-info p {
+    color: #aaa;
+    font-size: 16px;
+    line-height: 1.8;
+    min-height: 55px;
+}
+
+.produto-info button {
+    width: 100%;
+    background: transparent;
+    border: 1px solid var(--dourado);
+    color: var(--dourado-claro);
+    padding: 12px;
+    font-size: 9px;
+    font-weight: 700;
+    margin-top: 12px;
+    transition: .3s;
+}
+
+.produto-info button:hover {
+    background: var(--dourado);
+    color: #080808;
+}
+
+
+/* SOBRE A EMPRESA */
+
+.sobre {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: #111;
+}
+
+.sobre-imagem {
+    min-height: 480px;
+    background:
+        linear-gradient(0deg, #08080833, transparent),
+        url("https://images.unsplash.com/photo-1530124566582-a618bc2615dc?auto=format&fit=crop&w=1200&q=85");
+
+    background-position: center;
+    background-size: cover;
+}
+
+.sobre-conteudo {
+    padding: 80px 12%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.sobre-conteudo h2 {
+    font-size: clamp(30px, 4vw, 43px);
+    line-height: 1.15;
+    margin: 20px 0;
+}
+
+.sobre-conteudo h2 strong {
+    color: var(--dourado);
+}
+
+.sobre-conteudo p {
+    color: #aaa;
+    font-size: 12px;
+    line-height: 2;
+    margin-bottom: 15px;
+}
+
+.sobre-conteudo .btn-gold {
+    align-self: flex-start;
+    margin-top: 15px;
+}
+
+
+/* ENCOMENDAS */
+
+.encomendas {
+    padding: 100px 8%;
+}
+
+.passos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.passo {
+    background: #141414;
+    border: 1px solid #30291e;
+    padding: 35px 28px;
+    transition: .3s;
+}
+
+.passo:hover {
+    border-color: var(--dourado);
+    transform: translateY(-5px);
+}
+
+.passo span {
+    color: var(--dourado);
+    font-size: 35px;
+    font-weight: 800;
+}
+
+.passo h3 {
+    margin: 20px 0 12px;
+    font-size: 19px;
+}
+
+.passo p {
+    color: #aaa;
+    font-size: 11px;
+    line-height: 1.9;
+}
+
+
+/* CONTATO */
+
+.contato {
+    text-align: center;
+    padding: 90px 8%;
+    background:
+        radial-gradient(
+            ellipse at center,
+            #352515,
+            #111 60%,
+            #080808
+        );
+    border-top: 1px solid #594323;
+}
+
+.contato > span {
+    color: var(--dourado);
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+.contato h2 {
+    font-size: clamp(30px, 4vw, 48px);
+    margin: 20px 0;
+}
+
+.contato h2 strong {
+    color: var(--dourado);
+}
+
+.contato p {
+    color: #aaa;
+    font-size: 12px;
+    margin-bottom: 30px;
+}
+
+
+/* RODAPÉ */
+
+footer {
+    background: #050505;
+    padding: 45px 8% 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 25px;
+    border-top: 1px solid #28231b;
+}
+
+.redes {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.redes a {
+    color: var(--dourado-claro);
+    font-size: 11px;
+}
+
+footer > p {
+    width: 100%;
+    text-align: center;
+    color: #777;
+    font-size: 9px;
+    border-top: 1px solid #292929;
+    padding-top: 20px;
+}
+
+
+/* WHATSAPP FLUTUANTE */
+
+.whatsapp-float {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    background: #20b968;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 30px;
+    z-index: 200;
+    box-shadow: 0 5px 20px #0008;
+    transition: .3s;
+}
+
+.whatsapp-float:hover {
+    transform: scale(1.1);
+}
+
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 1000px) {
+
+    header {
+        padding: 0 5%;
+    }
+
+    nav {
+        gap: 15px;
+    }
+
+    .produtos {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 700px) {
+
+    header {
+        height: 75px;
+    }
+
+    .menu-mobile {
+        display: block;
+    }
+
+    nav {
+        display: none;
+        position: absolute;
+        top: 75px;
+        left: 0;
+        width: 100%;
+        padding: 25px;
+        background: #101010;
+        flex-direction: column;
+    }
+
+    nav.aberto {
+        display: flex;
+    }
+
+    .btn-header {
+        display: none;
+    }
+
+    .hero {
+        min-height: 600px;
+        padding: 60px 7%;
+        background-position: 60% center;
+    }
+
+    .hero h1 {
+        font-size: 55px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .religious-highlight {
+        padding: 50px 7%;
+    }
+
+    .catalogo,
+    .encomendas {
+        padding: 70px 6%;
+    }
+
+    .produtos {
+        grid-template-columns: 1fr;
+    }
+
+    .produto img {
+        height: 260px;
+    }
+
+    .sobre {
+        grid-template-columns: 1fr;
+    }
+
+    .sobre-imagem {
+        min-height: 300px;
+    }
+
+    .sobre-conteudo {
+        padding: 55px 7%;
+    }
+
+    .passos {
+        grid-template-columns: 1fr;
+    }
+
+    footer {
+        flex-direction: column;
+        text-align: center;
+    }
+
+   
+   
+
+}
+
+/* LOGO FERRAMENTA REIS */
+
+.logo {
+    display: flex;
+    align-items: center;
+}
+
+.logo img {
+    width: 250px;
+    height: 90px;
+    object-fit: contain;
+    object-position: left center;
+    display: block;
+    transition: .3s;
+}
+
+.logo img:hover {
+    transform: scale(1.04);
+}
+
+/* LOGO DO RODAPÉ */
+
+footer .logo img {
+    width: 180px;
+    height: 75px;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 700px) {
+
+    .logo img {
+        width: 155px;
+        height: 65px;
+    }
+
+}
