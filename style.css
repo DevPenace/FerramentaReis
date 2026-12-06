@@ -39,9 +39,10 @@ button {
 header {
     height: 90px;
     padding: 0 8%;
-    display: flex;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
     align-items: center;
-    justify-content: space-between;
+    gap: 28px;
     background: #080808;
     border-bottom: 1px solid #29231a;
     position: sticky;
@@ -68,6 +69,9 @@ header {
 
 nav {
     display: flex;
+    width: 100%;
+    min-width: 0;
+    justify-content: space-evenly;
     gap: 50px;
 }
 
@@ -85,8 +89,8 @@ nav a:hover {
     background: var(--dourado);
     color: #080808;
     padding: 15px 25px;
-    margin-left: 350px;
-    font-size: 11px;
+    margin-left: 0;
+    font-size: 15px;
     font-weight: 700;
     transition: .3s;
 }
@@ -435,7 +439,7 @@ nav a:hover {
     min-height: 480px;
     background:
         linear-gradient(0deg, #08080833, transparent),
-        url("https://images.unsplash.com/photo-1530124566582-a618bc2615dc?auto=format&fit=crop&w=1200&q=85");
+        url("img/Ferramenta.webp");
 
     background-position: center;
     background-size: cover;
@@ -654,7 +658,12 @@ footer > p {
     }
 
     .menu-mobile {
-        display: block;
+        display: grid;
+        grid-column: 3;
+        justify-self: end;
+        place-items: center;
+        width: 44px;
+        height: 44px;
     }
 
     nav {
@@ -701,11 +710,36 @@ footer > p {
     }
 
     .produtos {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
     }
 
     .produto img {
-        height: 260px;
+        height: clamp(110px, 30vw, 170px);
+    }
+
+    .produto-info {
+        padding: 12px;
+    }
+
+    .produto-info small {
+        font-size: 10px;
+    }
+
+    .produto-info h3 {
+        font-size: 18px;
+    }
+
+    .produto-info p {
+        min-height: 0;
+        font-size: 12px;
+        line-height: 1.55;
+    }
+
+    .produto-info button {
+        padding: 9px 5px;
+        font-size: 8px;
+        line-height: 1.4;
     }
 
     .sobre {

@@ -28,7 +28,7 @@ const produtos = [
     },
 
     {
-        nome: "Ferramenta Personalizada",
+        nome: "Personalizada",
         categoria: "personalizados",
         descricao: "Produção conforme desenho ou referência.",
         imagem: "img/Ferramenta personalizada.png"
@@ -82,7 +82,7 @@ function mostrarProdutos(categoria = "todos") {
                 <p>${produto.descricao}</p>
 
                 <button class="btn-produto">
-                    FALAR COM A VENDEDORA ↗
+                    SOLICITE SEU ORÇAMENTO ↗
                 </button>
 
             </div>
@@ -96,7 +96,8 @@ function mostrarProdutos(categoria = "todos") {
         botao.addEventListener("click", () => {
 
             const mensagem =
-                `Olá! Vi o produto ${produto.nome} no site da Ferramenta Reis e gostaria de saber mais informações e solicitar um orçamento.`;
+                `Olá! Tudo bem? 
+                 Vi a opção de ferramenta ${produto.nome} no site e gostaria de saber mais informações e solicitar um orçamento.`;
 
             const link =
                 `https://wa.me/${telefone}?text=${encodeURIComponent(mensagem)}`;
