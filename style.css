@@ -205,11 +205,31 @@ nav a:hover {
 /* DESTAQUE RELIGIOSO */
 
 .religious-highlight {
+    position: relative;
+    isolation: isolate;
     text-align: center;
     padding: 65px 8%;
     background: linear-gradient(120deg, #17120b, #0c0c0c, #17120b);
     border-top: 1px solid #765522;
     border-bottom: 1px solid #765522;
+}
+
+.religious-highlight::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image:
+        linear-gradient(120deg, rgba(23, 18, 11, .82), rgba(12, 12, 12, .78)),
+        var(--religious-background, none);
+    background-position: center;
+    background-size: cover;
+    opacity: 0;
+    transition: opacity .35s ease;
+}
+
+.religious-highlight.has-background::before {
+    opacity: 1;
 }
 
 .highlight-symbol {
@@ -220,7 +240,7 @@ nav a:hover {
 
 .religious-highlight h2 {
     font-size: clamp(22px, 3vw, 32px);
-    margin-bottom: 18px;
+    margin-bottom: 25px;
 }
 
 .religious-highlight h2 span {
@@ -230,7 +250,7 @@ nav a:hover {
 .religious-highlight p {
     max-width: 720px;
     margin: auto;
-    font-size: 12px;
+    font-size: 20px;
     line-height: 2;
     color: #bbb;
 }
@@ -243,12 +263,25 @@ nav a:hover {
     margin-top: 25px;
 }
 
-.religious-tags span {
+.religious-tags button {
     border: 1px solid #89652f;
     color: var(--dourado-claro);
     padding: 9px 15px;
     font-size: 9px;
     letter-spacing: 1px;
+    background: transparent;
+    transition: background-color .25s ease, color .25s ease;
+}
+
+.religious-tags button:hover,
+.religious-tags button:focus-visible {
+    background: #c4933d33;
+    color: var(--branco);
+}
+
+.religious-tags button:focus-visible {
+    outline: 2px solid var(--dourado-claro);
+    outline-offset: 3px;
 }
 
 
@@ -470,12 +503,12 @@ nav a:hover {
 
 .passo h3 {
     margin: 20px 0 12px;
-    font-size: 19px;
+    font-size: 25px;
 }
 
 .passo p {
     color: #aaa;
-    font-size: 11px;
+    font-size: 17px;
     line-height: 1.9;
 }
 

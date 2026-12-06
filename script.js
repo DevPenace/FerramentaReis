@@ -12,26 +12,26 @@ const produtos = [
     {
         nome: "Miniatura",
         descricao: "Ferramentas com até 15cm de comprimento, ideais para oferendas. <br> <br> A partir de R$39,99",
-        imagem: "img/Miniatura.jpg"
+        imagem: "img/Miniatura 2.png"
     },
 
     {
         nome: "Clássica",
         descricao: "Ferramentas com até 30cm, utilizadas como receptáculo sagrado para a fixação e o culto da energia <br> <br> A partir de R$85,99",
-        imagem: "img/clássica.jpeg"
+        imagem: "img/clássica 2.png"
     },
 
     {
         nome: "Detalhada",
         descricao: "Ferramentas a partir de 40cm, ideais para assentamentos espirituais <br> <br> A partir de R$119,99",
-        imagem: "img/detalhada.jpeg"
+        imagem: "img/detalhada 2.png"
     },
 
     {
         nome: "Ferramenta Personalizada",
         categoria: "personalizados",
         descricao: "Produção conforme desenho ou referência.",
-        imagem: "https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=800&q=80"
+        imagem: "img/Ferramenta personalizada.png"
     }
 ];
 
@@ -157,6 +157,37 @@ document.querySelectorAll("#menu a").forEach(link => {
         menu.classList.remove("aberto");
 
     });
+
+});
+
+// FUNDO PERSONALIZADO DAS TAGS RELIGIOSAS
+
+const destaqueReligioso = document.querySelector(".religious-highlight");
+const tagsReligiosas = destaqueReligioso.querySelectorAll(".religious-tags button");
+
+function mostrarFundoReligioso(tag) {
+
+    destaqueReligioso.style.setProperty(
+        "--religious-background",
+        `url("${tag.dataset.background}")`
+    );
+    destaqueReligioso.classList.add("has-background");
+
+}
+
+function ocultarFundoReligioso() {
+
+    destaqueReligioso.style.removeProperty("--religious-background");
+    destaqueReligioso.classList.remove("has-background");
+
+}
+
+tagsReligiosas.forEach(tag => {
+
+    tag.addEventListener("pointerenter", () => mostrarFundoReligioso(tag));
+    tag.addEventListener("pointerleave", ocultarFundoReligioso);
+    tag.addEventListener("focus", () => mostrarFundoReligioso(tag));
+    tag.addEventListener("blur", ocultarFundoReligioso);
 
 });
 
