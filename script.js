@@ -1,4 +1,59 @@
 
+// ROLAGEM DOS LINKS INTERNOS (550 MS)
+
+const duracaoRolagemMs = 550;
+let quadroRolagem = null;
+
+document.addEventListener("click", event => {
+
+    const link = event.target.closest('a[href^="#"]');
+
+    if (!link) return;
+
+    const hash = link.getAttribute("href");
+    const destino = document.querySelector(hash);
+
+    if (!destino) return;
+
+    event.preventDefault();
+
+    if (window.location.hash !== hash) {
+        window.history.pushState(null, "", hash);
+    }
+
+    if (quadroRolagem !== null) {
+        window.cancelAnimationFrame(quadroRolagem);
+    }
+
+    const inicio = window.scrollY;
+    const margemTopo = parseFloat(getComputedStyle(destino).scrollMarginTop) || 0;
+    const fim = Math.max(0, Math.min(
+        inicio + destino.getBoundingClientRect().top - margemTopo,
+        document.documentElement.scrollHeight - window.innerHeight
+    ));
+    const distancia = fim - inicio;
+    const inicioTempo = performance.now();
+
+    function animar(tempoAtual) {
+        const progresso = Math.min((tempoAtual - inicioTempo) / duracaoRolagemMs, 1);
+        const suavizado = progresso < 0.5
+            ? 4 * progresso ** 3
+            : 1 - Math.pow(-2 * progresso + 2, 3) / 2;
+
+        window.scrollTo(0, inicio + distancia * suavizado);
+
+        if (progresso < 1) {
+            quadroRolagem = window.requestAnimationFrame(animar);
+        } else {
+            quadroRolagem = null;
+        }
+    }
+
+    quadroRolagem = window.requestAnimationFrame(animar);
+
+}, true);
+
+
 // NÚMERO DO WHATSAPP DA FERRAMENTA REIS
 
 const telefone = "5511982776347";
