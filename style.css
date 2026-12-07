@@ -39,8 +39,8 @@ button {
 header {
     height: 90px;
     padding: 0 8%;
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto;
+    display: flex;
+    justify-content: space-between;
     align-items: center;
     gap: 28px;
     background: #080808;
@@ -69,10 +69,15 @@ header {
 
 nav {
     display: flex;
-    width: 100%;
+    width: auto;
     min-width: 0;
-    justify-content: space-evenly;
-    gap: 50px;
+    justify-content: flex-end;
+    gap: clamp(14px, 1.8vw, 32px);
+}
+
+#menu {
+    flex: 0 0 auto;
+    margin-left: auto;
 }
 
 nav a {
@@ -89,9 +94,11 @@ nav a:hover {
     background: var(--dourado);
     color: #080808;
     padding: 15px 25px;
-    margin-left: 0;
+    margin-left: clamp(12px, 1.8vw, 32px);
     font-size: 15px;
     font-weight: 700;
+    white-space: nowrap;
+    flex: 0 0 auto;
     transition: .3s;
 }
 
@@ -601,18 +608,32 @@ footer > p {
 }
 
 .floating-social-links a {
-    display: block;
-    width: clamp(42px, 5vw, 55px);
-    aspect-ratio: 1;
-    filter: drop-shadow(0 5px 8px #0008);
-    transition: transform .3s;
+    display: grid;
+    width: 34px;
+    height: 34px;
+    place-items: center;
+    color: #f2eee5;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    transition: color .2s ease, transform .2s ease;
 }
 
 .floating-social-links img {
     display: block;
-    width: 100%;
-    height: 100%;
+    width: 27px;
+    height: 27px;
     object-fit: contain;
+    background: transparent;
+}
+
+.floating-social-links a[aria-label*="WhatsApp"]:hover {
+    color: #25d366;
+}
+
+.floating-social-links a[aria-label*="Instagram"]:hover {
+    color: #e1306c;
 }
 
 .floating-social-links a:hover {
@@ -639,10 +660,15 @@ footer > p {
 
     header {
         padding: 0 5%;
+        gap: 16px;
     }
 
-    nav {
+    #menu {
         gap: 15px;
+    }
+
+    .btn-header {
+        margin-left: 12px;
     }
 
     .produtos {
@@ -655,29 +681,37 @@ footer > p {
 
     header {
         height: 75px;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 0;
     }
 
     .menu-mobile {
         display: grid;
-        grid-column: 3;
+        grid-column: 2;
         justify-self: end;
         place-items: center;
         width: 44px;
         height: 44px;
+        margin-left: auto;
     }
 
-    nav {
+    #menu {
         display: none;
         position: absolute;
         top: 75px;
         left: 0;
         width: 100%;
+        flex: initial;
+        margin-left: 0;
         padding: 25px;
         background: #101010;
         flex-direction: column;
+        justify-content: flex-start;
+        align-items: center;
     }
 
-    nav.aberto {
+    #menu.aberto {
         display: flex;
     }
 
@@ -687,21 +721,58 @@ footer > p {
 
     .hero {
         min-height: 600px;
-        padding: 60px 7%;
+        padding: 56px 20px;
         background-position: 60% center;
     }
 
+    .hero-content {
+        width: 100%;
+        margin-inline: auto;
+        text-align: center;
+    }
+
+    .hero .subtitulo {
+        display: block;
+        max-width: 34rem;
+        margin-inline: auto;
+        font-size: clamp(11px, 3.4vw, 14px);
+        letter-spacing: 1.8px;
+        line-height: 1.5;
+    }
+
     .hero h1 {
-        font-size: 55px;
+        font-size: clamp(32px, 9.4vw, 48px);
+        line-height: 1.05;
+        overflow-wrap: anywhere;
+    }
+
+    .hero p {
+        margin-inline: auto;
+        font-size: 14px;
+        line-height: 1.8;
     }
 
     .hero-buttons {
         flex-direction: column;
-        align-items: flex-start;
+        align-items: center;
+    }
+
+    .hero-buttons a {
+        max-width: 100%;
+        text-align: center;
     }
 
     .religious-highlight {
         padding: 50px 7%;
+    }
+
+    .religious-highlight p {
+        max-width: 34rem;
+        margin-inline: auto;
+    }
+
+    .religious-tags {
+        justify-content: center;
     }
 
     .catalogo,
@@ -720,6 +791,7 @@ footer > p {
 
     .produto-info {
         padding: 12px;
+        text-align: center;
     }
 
     .produto-info small {
@@ -752,20 +824,81 @@ footer > p {
 
     .sobre-conteudo {
         padding: 55px 7%;
+        text-align: center;
+        align-items: center;
     }
 
     .passos {
         grid-template-columns: 1fr;
     }
 
+    .passo {
+        text-align: center;
+    }
+
     footer {
         flex-direction: column;
         text-align: center;
+        align-items: center;
     }
 
    
    
 
+}
+
+@media (max-width: 480px) {
+    body {
+        overflow-x: clip;
+    }
+
+    .hero {
+        min-height: 560px;
+        padding-inline: 16px;
+    }
+
+    .hero h1 {
+        font-size: clamp(30px, 9vw, 40px);
+        letter-spacing: -1px;
+    }
+
+    .catalogo,
+    .encomendas {
+        padding-inline: 20px;
+    }
+
+    .section-title h2,
+    .contato h2 {
+        font-size: clamp(25px, 7.5vw, 34px);
+        line-height: 1.15;
+        overflow-wrap: anywhere;
+    }
+
+    .section-title p {
+        font-size: 15px;
+        line-height: 1.7;
+    }
+
+    .produtos {
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+        gap: 18px;
+    }
+
+    .produto {
+        width: 100%;
+        max-width: 390px;
+    }
+
+    .produto img {
+        height: clamp(190px, 58vw, 250px);
+    }
+
+    .floating-social-links {
+        right: 10px;
+        bottom: 10px;
+        gap: 4px;
+    }
 }
 
 /* LOGO FERRAMENTA REIS */
