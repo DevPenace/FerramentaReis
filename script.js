@@ -66,7 +66,7 @@ const produtos = [
 
     {
         nome: "Miniatura",
-        descricao: "Ferramentas com até 15cm de comprimento, ideais para oferendas. <br> <br> A partir de R$39,99",
+        descricao: "Miniaturas religiosas feitas sob encomenda, com até 15 cm. <br><br> A partir de R$ 39,99",
         imagem: "img/Miniatura 2.png"
     },
 
@@ -82,6 +82,11 @@ const produtos = [
         imagem: "img/detalhada 2.png"
     },
 
+    {
+        nome: "Velas brancas",
+        descricao: "Velas brancas sob encomenda. Consulte disponibilidade e valores pelo WhatsApp.",
+        imagem: null
+    },
     {
         nome: "Personalizada",
         categoria: "personalizados",
@@ -116,11 +121,11 @@ function mostrarProdutos(categoria = "todos") {
 
             <div class="produto-imagem">
 
-                <img
+                ${produto.imagem ? `<img
                     src="${produto.imagem}"
                     alt="${produto.nome}"
                     loading="lazy"
-                >
+                >` : `<div class="produto-vela" role="img" aria-label="Ilustração de velas brancas"><div class="velas-ilustracao"><i></i><i></i><i></i></div><b>VELAS BRANCAS</b></div>`}
 
                 <span class="produto-tag">
                     SOB ENCOMENDA
@@ -151,8 +156,7 @@ function mostrarProdutos(categoria = "todos") {
         botao.addEventListener("click", () => {
 
             const mensagem =
-                `Olá! Tudo bem? 
-                 Vi a opção de ferramenta ${produto.nome} no site e gostaria de saber mais informações e solicitar um orçamento.`;
+                `Olá! Vi ${produto.nome} no catálogo da Ferramenta Reis e gostaria de saber mais informações e solicitar um orçamento.`;
 
             const link =
                 `https://wa.me/${telefone}?text=${encodeURIComponent(mensagem)}`;
